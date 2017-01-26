@@ -1,5 +1,3 @@
-# Como crear un bot de Telegram
-
 Primero ingresamos a tu aplicación/cliente de Telegram, y seguimos los pasos a continuación:
 
 ------
