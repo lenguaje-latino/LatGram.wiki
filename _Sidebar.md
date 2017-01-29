@@ -1,1 +1,1 @@
-hb
+![logo](https://github.com/primitivorm/latino/blob/master/logo/desktop.png)
