@@ -1,1 +1,1 @@
-Welcome to the LatGram wiki!
+Bienvenido a la Wiki, te enseñaremos a como usar el bot
