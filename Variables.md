@@ -1,31 +1,39 @@
-<p align="center"> Mensajes </p>
+### Chat
+
+|  Variable        |             Contenido                               |         TIPO         |
+|------------------|-----------------------------------------------------|----------------------|
+|id                | id del chat                                         |   entero (*int*).    |
+|titulo            |título del usuario                                   |   cadena (*string*). |
+|nombre            | nombre de usuario del usuario                       |   cadena (*string*). |
+|apellido          | apellido(lastname) del usuario                      |   cadena (*string*). |
+|usuario           | nombre de usuario del usuario                       |   cadena (*string*). |
+|tipo              | tipo de chat(private, channel, supergroup, group)   |   cadena (*string*). |
+
+
+<p align="center"> <b>Mensajes</b> </p>
 ------
 
 **Variable `msg`**: Datos del mensaje<br>
-**Tipo**: Diccionario.
+**Tipo**: Diccionario (contiene subíndices).
 
+--------------------------------------------------------------------------
 |  VARIABLE |             CONTENIDO               |         TIPO         |
 |-----------|-------------------------------------|----------------------|
 |msg.texto  | mensaje del usuario                 |   cadena (*string*). |
 |msg.id     | id del mensaje                      |   entero (*int*).    |
 |msg.fecha  | fecha en el que se envió el mensaje |   entero (*int*).    |
 |msg.capcion| texto en multimedia                 |   cadena (*string*). |
-<br>
-<br>
-**Variable `msg.de`**: Datos del usuario.<br>
-**Tipo**: Diccionario.
+|msg.chat   | contenido del [chat](https://github.com/lenguaje-latino/LatGram/wiki/Variables/#chat)| diccionario(json) |
 
+
+----------------------------------------------------------------------------
 |  Variable      |             Contenido             |         TIPO         |
 |----------------|-----------------------------------|----------------------|
 |msg.de.id       | id del usuario                    |   entero (*int*).    |
 |msg.de.nombre   | nombre del usuario                |   cadena (*string*). |
 |msg.de.usuario  | nombre de usuario del usuario     |   cadena (*string*). |
 |msg.de.apellido | apellido(lastname) del usuario    |   cadena (*string*). |
-<br>
-<br>
-**Variable `msg.chat`**: Datos del usuario.<br>
-**Tipo**: Diccionario.
-
+-------------------------------------------------------------------------------------------------
 |  Variable        |             Contenido                               |         TIPO         |
 |------------------|-----------------------------------------------------|----------------------|
 |msg.chat.id       | id del chat                                         |   entero (*int*).    |
@@ -34,25 +42,20 @@
 |msg.chat.apellido | apellido(lastname) del usuario                      |   cadena (*string*). |
 |msg.chat.usuario  | nombre de usuario del usuario                       |   cadena (*string*). |
 |msg.chat.tipo     | tipo de chat(private, channel, supergroup, group)   |   cadena (*string*). |
-<br>
-<br>
-**Variable `msg.agregado`**: Datos del usuario agregado o cuando entró con link.<br>
-**Tipo**: Diccionario.
-
+--------------------------------------------------------------------------------------------------
 | Variable              | Contenido                                | TIPO                 |
 |-----------------------|------------------------------------------|----------------------|
 | msg.agregado.id       | id del usuario agregado.                 | entero (*int*).    |
 | msg.agregado.nombre   | nombre del usuario agregado.             | cadena (*string*). |
 | msg.agregado.usuario  | nombre de usuario del usuario agregado.  | cadena (*string*). |
 | msg.agregado.apellido | apellido(lastname) del usuario agregado. | cadena (*string*). |
-
-
-
-
+-----------------------------------------------------------------------------------------
+| Variable              | Contenido                                | TIPO               |
+|-----------------------|------------------------------------------|--------------------|
+| msg.reenviado.id      | id del mensaje reenviado.                | entero (*int*).    |
+| msg.reenviado.fecha   | fecha del mensajes reenviado.            | cadena (*string*). |
 
 			"reenviado": {
-				"id": msj.forward_from_message_id,
-				"fecha": msj.forward_date,
 				"chat": {
 					"tipo": msj.forward_from_chat.type,
 					"titulo": msj.forward_from_chat.title,
@@ -66,6 +69,11 @@
 					"nombre": msj.forward_from.first_name
 				}
 			},
+
+
+
+
+
 			"eliminado": {
 				"id": msj.left_chat_member.id,
 				"usuario": msj.left_chat_member.username,
