@@ -1,3 +1,13 @@
+### Msg
+
+|  Variable |             Contenido               |         TIPO         |
+------------|-------------------------------------|----------------------|
+|texto      | mensaje del usuario                 |   cadena (*string*). |
+|id         | id del mensaje                      |   entero (*int*).    |
+|fecha      | fecha en el que se envió el mensaje |   entero (*int*).    |
+|capcion    | texto en multimedia                 |   cadena (*string*). |
+
+
 ### Chat
 
 |  Variable        |             Contenido                               |         TIPO         |
@@ -9,9 +19,49 @@
 |usuario           | nombre de usuario del usuario                       |   cadena (*string*). |
 |tipo              | tipo de chat(private, channel, supergroup, group)   |   cadena (*string*). |
 
+### De
 
-<p align="center"> <b>Mensajes</b> </p>
-------
+|Variable |             Contenido           |         TIPO         |
+|---------|---------------------------------|----------------------|
+|id       | id del usuario.                 |   entero (*int*).    |
+|nombre   | nombre del usuario.             |   cadena (*string*). |
+|usuario  | nombre de usuario del usuario.  |   cadena (*string*). |
+|apellido | apellido(lastname) del usuario. |   cadena (*string*). |
+
+### Video
+
+|Variable |             Contenido        |         TIPO         |
+|---------|------------------------------|----------------------|
+|id       | id del vídeo.                |   entero (*int*).    |
+|duracion | duración del vídeo.          |   entero (*int*).    |
+|peso     | peso del vídeo.              |   entero (*int*).    |
+|anchura  | ancho del vídeo.             |   entero (*int*).    |
+|altura   | altura del vídeo.            |   entero (*int*).    |
+|msg.thumb| thumb del vídeo.             |diccionario (variables de arriba excepto 'duracion')|
+
+### Sticker
+
+|Variable |             Contenido        |         TIPO         |
+|---------|------------------------------|----------------------|
+|id       | id del sticker.              |   entero (*int*).    |
+|emoji    | emoji del sticker.           |   cadena (*string*).    |
+|peso     | peso del sticker.            |   entero (*int*).    |
+|anchura  | ancho del sticker.           |   entero (*int*).    |
+|altura   | altura del sticker.          |   entero (*int*).    |
+|thumb    | thumb del sticker.           |diccionario (variables de arriba excepto 'emoji')|
+
+### Foto
+|Variable |             Contenido        |         TIPO         |
+|---------|------------------------------|----------------------|
+|id       | id de la foto.               |   entero (*int*).    |
+|path     | localización de la foto.     |   cadena (*string*). |
+|peso     | peso de la foto.             |   entero (*int*).    |
+|anchura  | ancho de la foto.            |   entero (*int*).    |
+|altura   | altura de la foto.           |   entero (*int*).    |
+
+
+
+## Mensajes
 
 **Variable `msg`**: Datos del mensaje<br>
 **Tipo**: Diccionario (contiene subíndices).
@@ -19,116 +69,30 @@
 --------------------------------------------------------------------------
 |  VARIABLE |             CONTENIDO               |         TIPO         |
 |-----------|-------------------------------------|----------------------|
-|msg.texto  | mensaje del usuario                 |   cadena (*string*). |
-|msg.id     | id del mensaje                      |   entero (*int*).    |
-|msg.fecha  | fecha en el que se envió el mensaje |   entero (*int*).    |
-|msg.capcion| texto en multimedia                 |   cadena (*string*). |
-|msg.chat   | contenido del [chat](https://github.com/lenguaje-latino/LatGram/wiki/Variables/#chat)| diccionario(json) |
+|msg        | contenido [MSG](https://github.com/lenguaje-latino/LatGram/wiki/Variables#msg)| diccionario(json)|
+|msg.chat   | contenido [CHAT](https://github.com/lenguaje-latino/LatGram/wiki/Variables#chat)| diccionario(json)|
+|msg.de     | contenido [DE](https://github.com/lenguaje-latino/LatGram/wiki/Variables#de)    | diccionario(json)|
+|msg.agregado| contenido [DE](https://github.com/lenguaje-latino/LatGram/wiki/Variables#de)    | diccionario(json)|
+|msg.eliminado| contenido [DE](https://github.com/lenguaje-latino/LatGram/wiki/Variables#de)    | diccionario(json)|
+|msg.reenviado| contenido [MSG](https://github.com/lenguaje-latino/LatGram/wiki/Variables#msg)| diccionario(json)|
+|msg.reenviado.chat| contenido [CHAT](https://github.com/lenguaje-latino/LatGram/wiki/Variables#chat)| diccionario(json)|
+|msg.reenviado.de     | contenido [DE](https://github.com/lenguaje-latino/LatGram/wiki/Variables#de)    | diccionario(json)|
+|msg.video   | contenido [VIDEO](https://github.com/lenguaje-latino/LatGram/wiki/Variables#video)| diccionario(json)|
+|msg.foto   | contenido [FOTO](https://github.com/lenguaje-latino/LatGram/wiki/Variables#foto)| lista(array)|
 
 
-----------------------------------------------------------------------------
-|  Variable      |             Contenido             |         TIPO         |
-|----------------|-----------------------------------|----------------------|
-|msg.de.id       | id del usuario                    |   entero (*int*).    |
-|msg.de.nombre   | nombre del usuario                |   cadena (*string*). |
-|msg.de.usuario  | nombre de usuario del usuario     |   cadena (*string*). |
-|msg.de.apellido | apellido(lastname) del usuario    |   cadena (*string*). |
--------------------------------------------------------------------------------------------------
-|  Variable        |             Contenido                               |         TIPO         |
-|------------------|-----------------------------------------------------|----------------------|
-|msg.chat.id       | id del chat                                         |   entero (*int*).    |
-|msg.chat.titulo   | título del usuario                                  |   cadena (*string*). |
-|msg.chat.nombre   | nombre de usuario del usuario                       |   cadena (*string*). |
-|msg.chat.apellido | apellido(lastname) del usuario                      |   cadena (*string*). |
-|msg.chat.usuario  | nombre de usuario del usuario                       |   cadena (*string*). |
-|msg.chat.tipo     | tipo de chat(private, channel, supergroup, group)   |   cadena (*string*). |
---------------------------------------------------------------------------------------------------
-| Variable              | Contenido                                | TIPO                 |
-|-----------------------|------------------------------------------|----------------------|
-| msg.agregado.id       | id del usuario agregado.                 | entero (*int*).    |
-| msg.agregado.nombre   | nombre del usuario agregado.             | cadena (*string*). |
-| msg.agregado.usuario  | nombre de usuario del usuario agregado.  | cadena (*string*). |
-| msg.agregado.apellido | apellido(lastname) del usuario agregado. | cadena (*string*). |
------------------------------------------------------------------------------------------
-| Variable              | Contenido                                | TIPO               |
-|-----------------------|------------------------------------------|--------------------|
-| msg.reenviado.id      | id del mensaje reenviado.                | entero (*int*).    |
-| msg.reenviado.fecha   | fecha del mensajes reenviado.            | cadena (*string*). |
+## Respuestas
 
-			"reenviado": {
-				"chat": {
-					"tipo": msj.forward_from_chat.type,
-					"titulo": msj.forward_from_chat.title,
-					"id": msj.forward_from_chat.id,
-					"usuario": msj.forward_from_chat.username
-				},
-				"de": {
-					"usuario": msj.forward_from.username,
-					"apellido": msj.forward_from.last_name,
-					"id": msj.forward_from.id,
-					"nombre": msj.forward_from.first_name
-				}
-			},
+**Variable `respuesta`**: Datos de la respuesta<br>
+**Tipo**: Diccionario (contiene subíndices).
 
 
 
 
 
-			"eliminado": {
-				"id": msj.left_chat_member.id,
-				"usuario": msj.left_chat_member.username,
-				"nombre": msj.left_chat_member.first_name,
-				"apellido": msj.left_chat_member.last_name
-			},
-			"video": {
-				"duracion": msj.video.duration,
-				"id": msj.video.file_id,
-				"peso": msj.video.file_size,
-				"anchura": msj.video.width,
-				"altura": msj.video.height,
-				"thumb": {
-					"id": msj.video.thumb.file_id,
-					"peso": msj.video.thumb.file_size,
-					"anchura": msj.video.thumb.width,
-					"altura": msj.video.thumb.height
-				}
-			},
-			"sticker": {
-				"anchura": msj.sticker.width,
-				"altura": msj.sticker.height,
-				"emoji": msj.sticker.emoji,
-				"thumb": {
-					"id": msj.sticker.thumb.file_id,
-					"peso": msj.sticker.thumb.file_size,
-					"anchura": msj.sticker.thumb.width,
-					"altura": msj.sticker.thumb.height
-				},
-				"id": msj.sticker.file_id,
-				"peso": msj.sticker.file_size
-			}
-		}
 
-		si msj.photo
-			msg.foto = []
-			desde (i=0;i<msj.photo;i++)
-				si msj.photo[i].file_path
-					lista.agregar(msg.foto, {
-						"id": msj.photo[i].file_id,
-						"peso": msj.photo[i].file_size,
-						"path": msj.photo[i].file_path,
-						"anchura": msj.photo[i].width,
-						"altura": msj.photo[i].height
-					})
-				sino
-					lista.agregar(msg.foto, {
-						"id": msj.photo[i].file_id,
-						"peso": msj.photo[i].file_size,
-						"anchura": msj.photo[i].width,
-						"altura": msj.photo[i].height
-					})
-				fin
-			fin
-		fin
+
+
 
 		resp = msj.reply_to_message
 		global respuesta = {
