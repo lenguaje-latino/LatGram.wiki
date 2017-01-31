@@ -66,7 +66,6 @@
 **Variable `msg`**: Datos del mensaje<br>
 **Tipo**: Diccionario (contiene subíndices).
 
---------------------------------------------------------------------------
 |  VARIABLE |             CONTENIDO               |         TIPO         |
 |-----------|-------------------------------------|----------------------|
 |msg        | contenido [MSG](https://github.com/lenguaje-latino/LatGram/wiki/Variables#msg)| diccionario(json)|
@@ -79,14 +78,18 @@
 |msg.reenviado.de     | contenido [DE](https://github.com/lenguaje-latino/LatGram/wiki/Variables#de)    | diccionario(json)|
 |msg.video   | contenido [VIDEO](https://github.com/lenguaje-latino/LatGram/wiki/Variables#video)| diccionario(json)|
 |msg.foto   | contenido [FOTO](https://github.com/lenguaje-latino/LatGram/wiki/Variables#foto)| lista(array)|
-
+|msg.sticker   | contenido [STICKER](https://github.com/lenguaje-latino/LatGram/wiki/Variables#sticker)| diccionario(json)|
 
 ## Respuestas
 
 **Variable `respuesta`**: Datos de la respuesta<br>
 **Tipo**: Diccionario (contiene subíndices).
 
-
+|  VARIABLE |             CONTENIDO               |         TIPO         |
+|-----------|-------------------------------------|----------------------|
+|respuesta        | contenido [MSG](https://github.com/lenguaje-latino/LatGram/wiki/Variables#msg)| diccionario(json)|
+|respuesta.chat | contenido [CHAT](https://github.com/lenguaje-latino/LatGram/wiki/Variables#chat)| diccionario(json)|
+|respuesta.sticker|
 
 
 
@@ -96,16 +99,6 @@
 
 		resp = msj.reply_to_message
 		global respuesta = {
-			"texto": resp.text,
-			"fecha": resp.date,
-			"id": resp.message_id,
-			"chat": {
-				"tipo": resp.chat.type,
-				"id": resp.chat.id,
-				"usuario": resp.chat.username,
-				"nombre": resp.chat.first_name,
-				"apellido": resp.chat.last_name
-			},
 			"sticker": {
 				"thumb": {
 					"id": resp.sticker.thumb.file_id,
